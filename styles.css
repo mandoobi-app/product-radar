@@ -4,7 +4,7 @@
   --r:18px;
 }
 *{box-sizing:border-box}
-html,body{margin:0;padding:0}
+html,body{margin:0;padding:0;max-width:100%;overflow-x:hidden}
 body{
   background:var(--paper); color:var(--ink);
   font-family:"SF Arabic","Geeza Pro","Segoe UI","Noto Naskh Arabic",system-ui,-apple-system,sans-serif;
@@ -124,3 +124,6 @@ a.acc{color:var(--accent)}
   .stats{grid-template-columns:repeat(4,1fr)}
   .ptitle h1{font-size:2rem}
 }
+
+.copy{overflow-wrap:anywhere}
+.names,.adv-meta,.fbody span,.hooks li{overflow-wrap:anywhere}

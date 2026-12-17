@@ -64,7 +64,7 @@ async function renderLibrary(){
   const cards = items.map((r) => {
     const inp = r.score_inputs || {};
     const sc = scoreParts(inp, null);
-    const score = sc.got.toFixed(1);
+    const score = r.score_inputs ? sc.got.toFixed(1) : '-'
     return `
     <a class="pcard" href="#/r/${esc(r.slug)}">
       <h3>${esc(r.title)}</h3>
