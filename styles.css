@@ -1,0 +1,42 @@
+:root{
+  --ink:#14181f; --muted:#5d6673; --line:#e3ded3; --paper:#f7f5f0; --card:#fff;
+  --accent:#0f172a; --gold:#b98a3b; --ok:#1f7a4d; --warn:#a8412a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:"Segoe UI","Noto Naskh Arabic",system-ui,-apple-system,"Helvetica Neue",sans-serif;
+  line-height:1.7; -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.topbar{
+  position:sticky; top:0; z-index:5; background:var(--accent); color:#fff;
+  padding:calc(10px + env(safe-area-inset-top)) 16px 10px; display:flex; flex-direction:column; gap:2px;
+}
+.brand{font-weight:700; font-size:1.15rem; text-decoration:none}
+.brand-sub{font-size:.78rem; opacity:.75}
+.wrap{max-width:760px; margin:0 auto; padding:18px 16px 40px}
+.loading{color:var(--muted)}
+.foot{max-width:760px; margin:0 auto; padding:0 16px 28px; color:var(--muted); font-size:.78rem}
+
+h1{font-size:1.35rem; margin:6px 0 4px}
+h2{font-size:1.05rem; margin:26px 0 10px}
+.meta{color:var(--muted); font-size:.85rem; margin:0 0 14px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin:0 0 12px}
+.lib-item{display:block; text-decoration:none}
+.lib-item h3{margin:0 0 4px; font-size:1.05rem}
+.lib-item p{margin:0; color:var(--muted); font-size:.86rem}
+.pill{display:inline-block; background:#eef1f6; color:#33415c; border-radius:999px; padding:2px 10px; font-size:.75rem; margin-inline-start:6px}
+.pill.ok{background:#e6f4ec; color:var(--ok)}
+.pill.warn{background:#fbeae6; color:var(--warn)}
+table{width:100%; border-collapse:collapse; font-size:.86rem}
+th,td{padding:8px 6px; border-bottom:1px solid var(--line); text-align:start; vertical-align:top}
+th{font-size:.78rem; color:var(--muted); font-weight:600}
+td.num{white-space:nowrap}
+.adv-head{display:flex; justify-content:space-between; gap:10px; align-items:baseline; flex-wrap:wrap}
+.adv-name{font-weight:700}
+.copy{background:#fbfaf7; border:1px dashed var(--line); border-radius:10px; padding:10px; white-space:pre-wrap; font-size:.85rem; margin:8px 0}
+.small{font-size:.78rem; color:var(--muted)}
+.note{border-inline-start:3px solid var(--gold); background:#fdf8ee; padding:10px 12px; border-radius:8px; font-size:.85rem}
+.empty{color:var(--muted); text-align:center; padding:30px 10px}
