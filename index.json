@@ -6,9 +6,16 @@
    "query": "هودي قطن",
    "captured_at": "2026-12-17",
    "advertiser_count": 134,
-   "parsed_ads": 208,
+   "parsed_ads": 23,
    "ads_read": 208,
-   "total_results": "~930"
+   "total_results": "~930",
+   "score_inputs": {
+    "advertisers": 134,
+    "longest_days": 108,
+    "price_min": 155,
+    "price_max": 1500,
+    "verified_prices": 25
+   }
   }
  ]
 }
