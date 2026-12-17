@@ -1,5 +1,5 @@
 const CACHE = 'radar-v2';
-const SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './index.json', './icon-192.png'];
+const SHELL = ['./', './index.html', './styles.css?v=2', './app.js?v=2', './manifest.webmanifest', './index.json', './icon-192.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
