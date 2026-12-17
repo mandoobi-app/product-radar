@@ -40,3 +40,40 @@ td.num{white-space:nowrap}
 .small{font-size:.78rem; color:var(--muted)}
 .note{border-inline-start:3px solid var(--gold); background:#fdf8ee; padding:10px 12px; border-radius:8px; font-size:.85rem}
 .empty{color:var(--muted); text-align:center; padding:30px 10px}
+
+/* product score */
+.score{display:flex; gap:14px; align-items:flex-start; background:#0f172a; color:#fff; border-radius:16px; padding:16px 18px; margin:18px 0}
+.score.mid{background:#243043}
+.score.low{background:#3a2a22}
+.score-num{display:flex; flex-direction:column; align-items:center; min-width:74px; border-inline-end:1px solid rgba(255,255,255,.18); padding-inline-end:14px}
+.score-num b{font-size:2.4rem; line-height:1}
+.score-num span{font-size:.72rem; opacity:.75; margin-top:4px}
+.score-body{flex:1}
+.score-body h2{margin:0 0 8px; font-size:1rem; color:#fff}
+.score-factors{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:7px; font-size:.83rem; line-height:1.55}
+.score-factors li{opacity:.95}
+.score-factors li.pend{opacity:.6}
+.score-factors b{color:#e9c98a}
+.margin-form{display:flex; flex-wrap:wrap; gap:8px; align-items:flex-end; margin-top:12px}
+.margin-form label{display:flex; flex-direction:column; font-size:.72rem; gap:4px; opacity:.85; flex:1 1 120px}
+.margin-form input{background:#fff; color:#14181f; border:0; border-radius:8px; padding:7px 8px; font-size:.9rem; font-family:inherit}
+.margin-form button{background:#b98a3b; color:#14181f; border:0; border-radius:8px; padding:8px 14px; font-weight:700; font-size:.85rem; font-family:inherit; cursor:pointer}
+.score .small{color:rgba(255,255,255,.65); margin:8px 0 0}
+
+/* hook bank */
+.hooks{padding:6px 16px 12px}
+.hook-group{margin:14px 0}
+.hook-group h3{margin:0 0 8px; font-size:.95rem; display:flex; align-items:center; gap:8px}
+.hook-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px}
+.hook-list li{border-inline-start:3px solid #b98a3b; padding-inline-start:10px; display:flex; flex-direction:column; gap:3px}
+.hook-text{font-size:.9rem; line-height:1.5}
+
+/* stats + bands */
+.stats{display:flex; flex-wrap:wrap; gap:14px}
+.stats>div{flex:1 1 120px; display:flex; flex-direction:column}
+.stats b{font-size:1.35rem}
+.stats span{font-size:.75rem; color:var(--muted)}
+.price-stats b{font-size:1.2rem}
+.bands{display:flex; flex-wrap:wrap; gap:8px; margin:12px 0}
+.band{background:#eef1f6; border-radius:999px; padding:4px 12px; font-size:.78rem}
+.adv{margin-bottom:14px}
