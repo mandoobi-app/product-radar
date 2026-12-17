@@ -564,5 +564,175 @@
   "مكتبة إعلانات ميتا مش بتورّي السعر؛ كل سعر هنا اتقرأ من صفحة المتجر بتاريخ ١٧ ديسمبر ٢٠٢٦، وأي إعلان مالوش صفحة ظاهرة اتساب من غير سعر.",
   "الأرقام دي عينة من نتايج البحث (أول ~٢٣ إعلان من ٩٣٠ نتيجة)، مش كل السوق.",
   "الصورة أو الفيديو نفسه مش محفوظ في التقرير، بس نوع الكرياتيف وتاريخ بدايته."
- ]
+ ],
+ "hooks": [
+  {
+   "text": "خصم 100ج و معاينه مجانيه قبل الاستلام من غير شحن",
+   "type": "price",
+   "advertiser": "Dolabak",
+   "url": "https://www.facebook.com/ads/library/?id=2138085443469611",
+   "days": 75
+  },
+  {
+   "text": "🔥 **3 قطع هودي في عرض واحد؟! أيوه زي ما سمعت!** 😍",
+   "type": "price",
+   "advertiser": "TEX",
+   "url": "https://www.facebook.com/ads/library/?id=1401127492004360",
+   "days": 58
+  },
+  {
+   "text": "🚨 استني… هو ده فستان شتوي ولا هودي؟! 😳🔥",
+   "type": "question",
+   "advertiser": "Hayaa- حياء",
+   "url": "https://www.facebook.com/ads/library/?id=1887522582223778",
+   "days": 79
+  },
+  {
+   "text": "هودي أوفرسايز قطن ١٠٠٪؜ ♥️",
+   "type": "question",
+   "advertiser": "Engino.eg",
+   "url": "https://www.facebook.com/ads/library/?id=29090254233943173",
+   "days": 54
+  },
+  {
+   "text": "هودي دريس جديد من رُقي 🤎 شياكة وراحة في قطعة واحدة😍",
+   "type": "question",
+   "advertiser": "رُقِيّ",
+   "url": "https://www.facebook.com/ads/library/?id=4307915816176026",
+   "days": 40
+  },
+  {
+   "text": "⁨\tعايزة دريس شتوي كاجوال ومختلف؟ 🤍",
+   "type": "question",
+   "advertiser": "Layali Boutique - لَيَالِي",
+   "url": "https://www.facebook.com/ads/library/?id=1486490666675639",
+   "days": 34
+  },
+  {
+   "text": "🔥 مش أي هودي… ده الـ HOODIE اللي هتلبسيه وتنسي الباقي!",
+   "type": "surprise",
+   "advertiser": "Laven Store",
+   "url": "https://www.facebook.com/ads/library/?id=968904438950425",
+   "days": 73
+  },
+  {
+   "text": "� خلي الشتاء أشيك مع Khalil Cotton! 🔥",
+   "type": "surprise",
+   "advertiser": "Family Home",
+   "url": "https://www.facebook.com/ads/library/?id=28773244402325425",
+   "days": 72
+  },
+  {
+   "text": "💙⚡ سونيك المحبوب لكل طفل!",
+   "type": "surprise",
+   "advertiser": "أنوس ANOS",
+   "url": "https://www.facebook.com/ads/library/?id=939931712384352",
+   "days": 31
+  },
+  {
+   "text": "كولكشن شتاء ليل كيدمعمول علشان يجمع بين الدفا، الراحة والتصميمات اللي الأطفال بيحبوها.",
+   "type": "statement",
+   "advertiser": "Lil Kid",
+   "url": "https://www.facebook.com/ads/library/?id=3402458573475592",
+   "days": 108
+  },
+  {
+   "text": "التريند بيطلع من عندنا وبس🔥",
+   "type": "statement",
+   "advertiser": "ملوك الترندات",
+   "url": "https://www.facebook.com/ads/library/?id=954274140322508",
+   "days": 98
+  },
+  {
+   "text": "لما كل هودي يطلع أحلى من اللي قبله 😍",
+   "type": "statement",
+   "advertiser": "Lil Kid",
+   "url": "https://www.facebook.com/ads/library/?id=1345078671036261",
+   "days": 82
+  },
+  {
+   "text": "🔥 هودي قطن إسفنجي مطعّم بتايجر 🐆❤️",
+   "type": "statement",
+   "advertiser": "Tala brand",
+   "url": "https://www.facebook.com/ads/library/?id=1088597533798295",
+   "days": 63
+  },
+  {
+   "text": "🔥 هودي بسكوته قطن.. شتوي تقيل بشكل شيك 🔥",
+   "type": "statement",
+   "advertiser": "Fashion",
+   "url": "https://www.facebook.com/ads/library/?id=2166169613980082",
+   "days": 57
+  },
+  {
+   "text": "لو محتاج حاجه شعبي توبر بعد غسلتين متكلمناش 😳😳",
+   "type": "statement",
+   "advertiser": "SOLO BRAND 2",
+   "url": "https://www.facebook.com/ads/library/?id=996607793461866",
+   "days": 56
+  },
+  {
+   "text": "Dreamy Hoodie ☁️✨",
+   "type": "statement",
+   "advertiser": "Sphynix-Brand",
+   "url": "https://www.facebook.com/ads/library/?id=1797154328074595",
+   "days": 49
+  },
+  {
+   "text": "🧥 هودي قطن 100% أصلي 💯",
+   "type": "statement",
+   "advertiser": "original boutique",
+   "url": "https://www.facebook.com/ads/library/?id=2201949454062300",
+   "days": 47
+  },
+  {
+   "text": "🔥 هودي شتوي موديل مميز جدًا 🔥",
+   "type": "statement",
+   "advertiser": "اشتري اون لاين",
+   "url": "https://www.facebook.com/ads/library/?id=1456496386436002",
+   "days": 43
+  },
+  {
+   "text": "🔥 الشتوي بقى ليه طعم تاني مع ميمونة 🔥",
+   "type": "statement",
+   "advertiser": "ميمونة ستور - Maimouna Store",
+   "url": "https://www.facebook.com/ads/library/?id=1145249861316820",
+   "days": 36
+  },
+  {
+   "text": "تريند الشتا 2027",
+   "type": "statement",
+   "advertiser": "Heley",
+   "url": "https://www.facebook.com/ads/library/?id=1846403549997908",
+   "days": 30
+  },
+  {
+   "text": "مش مجرد Hoodie.. دي قطعة بتكمل شخصيتك 🖤",
+   "type": "statement",
+   "advertiser": "black&white",
+   "url": "https://www.facebook.com/ads/library/?id=1173942495325197",
+   "days": 25
+  },
+  {
+   "text": "مش معنى اننا محجبات منقدرش نلبس كاجوال علشان كدا ووفرناه ليكى ♥️",
+   "type": "statement",
+   "advertiser": "Zahra",
+   "url": "https://www.facebook.com/ads/library/?id=1027932083673148",
+   "days": 23
+  },
+  {
+   "text": "🔥 مش مجرد فستان.. ده شياكة وخطڤة عين من أول نظرة 😍❤️",
+   "type": "statement",
+   "advertiser": "LoLo Kids",
+   "url": "https://www.facebook.com/ads/library/?id=2213347009537662",
+   "days": 11
+  }
+ ],
+ "score_inputs": {
+  "advertisers": 22,
+  "longest_days": 108,
+  "price_min": 299,
+  "price_max": 449,
+  "verified_prices": 3
+ }
 }

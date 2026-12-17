@@ -29,6 +29,91 @@ async function renderLibrary(){
     <div class="note">التقرير بيتجمع على مكتبة إعلانات ميتا العامة (الإعلانات النشطة في مصر) وبعدين بيتقرأ سعر كل معلن من صفحة متجره. الضغط على تقرير بيفتح التفاصيل كاملة.</div>`;
 }
 
+
+function scoreParts(inp, margin){
+  const parts=[];
+  const n = inp.advertisers || 0;
+  let comp = n<=5 ? 1.5 : n<=12 ? 3 : n<=25 ? 2 : 1;
+  parts.push({label:'المنافسة', pts:comp, max:3,
+    text:`${ar(n)} معلن شغالين على نفس المنتج — ${n<=5?'السوق لسه صغير والطلب مش متأكد':n<=12?'سوق صحّي: فيه طلب وفيه منافسة':'سوق مزدحم: الطلب متأكد بس المنافسة عالية'}.`});
+  const d = inp.longest_days || 0;
+  let lon = d>=120 ? 3 : d>=60 ? 2.5 : d>=30 ? 2 : d>=15 ? 1 : 0.5;
+  parts.push({label:'طول النشاط', pts:lon, max:3,
+    text:`أطول إعلان شغال ${daysLabel(d)} — ${d>=60?'يعني المنتج بيبيع فعلًا مش تجربة':'لسه جديد، محتاج تشوفه كمان شوية'}.`});
+  const pmin=inp.price_min, pmax=inp.price_max;
+  let spr=0.5, sprText='مفيش أسعار كفاية نقارن بيها.';
+  if (pmin && pmax && pmax>0){
+    const ratio = pmax/pmin;
+    spr = ratio>=2 ? 2 : ratio>=1.4 ? 1.5 : ratio>=1.2 ? 1 : 0.5;
+    sprText = `السعر في السوق من ${ar(pmin)} لـ${ar(pmax)} جنيه (فرق ${ar(pmax-pmin)}) — ${ratio>=1.4?'فيه مساحة تفرق بالسعر أو بالعرض':'الأسعار قريبة من بعض، فالتميز لازم يبقى بالخامة أو العرض'}.`;
+  }
+  parts.push({label:'فرق الأسعار', pts:spr, max:2, text:sprText});
+  let mar=null, marText='الهامش لسه محسوب؟ دخّل التكلفة وسعر البيع تحت.';
+  if (margin!=null){
+    mar = margin>=0.4 ? 2 : margin>=0.3 ? 1.5 : margin>=0.2 ? 1 : 0.5;
+    marText = `هامشك ${ar(Math.round(margin*100))}٪ — ${margin>=0.3?'هامش مريح يستحمل تكلفة الإعلان':'هامش ضيق، لازم تكلفة الطلب تبقى منخفضة'}.`;
+  }
+  parts.push({label:'الهامش', pts:mar, max:2, text:marText, pending: mar==null});
+  const got = parts.reduce((s,p)=>s+(p.pts||0),0);
+  const max = parts.reduce((s,p)=>s+(p.max||0),0);
+  return {parts, got, max};
+}
+
+function marginFromStore(slug){
+  try{
+    const raw = localStorage.getItem('margin-'+slug);
+    if(!raw) return null;
+    const v = JSON.parse(raw);
+    const cost = Number(v.cost), price = Number(v.price);
+    if(!cost || !price || price<=0 || cost<0) return null;
+    return {cost, price, margin:(price-cost)/price};
+  }catch(e){ return null; }
+}
+
+function scoreCard(r){
+  const inp = r.score_inputs || {};
+  const m = marginFromStore(r.slug);
+  const {parts, got, max} = scoreParts(inp, m ? m.margin : null);
+  const pct = Math.round((got/max)*100);
+  const tone = got/max >= 0.7 ? 'ok' : got/max >= 0.5 ? 'mid' : 'low';
+  const rows = parts.map(p=>`<li class="${p.pending?'pend':''}"><b>${esc(p.label)}:</b> ${p.pts==null?'—':ar(p.pts)}/${ar(p.max)} · ${esc(p.text)}</li>`).join('');
+  return `
+  <section class="score ${tone}">
+    <div class="score-num"><b>${ar(got.toFixed(1))}</b><span>من ${ar(max)}</span></div>
+    <div class="score-body">
+      <h2>سكور المنتج</h2>
+      <ul class="score-factors">${rows}</ul>
+      <form class="margin-form" data-slug="${esc(r.slug)}">
+        <label>تكلفة القطعة <input type="number" name="cost" min="0" step="1" value="${m?ar(m.cost):''}" placeholder="مثال ١٥٠"></label>
+        <label>سعر بيعك <input type="number" name="price" min="0" step="1" value="${m?ar(m.price):''}" placeholder="مثال ٣٥٠"></label>
+        <button type="submit">احسب الهامش</button>
+      </form>
+      <p class="small">الحساب بيتم على تليفونك بس — مفيش حاجة بتتبعت لأي مكان.</p>
+    </div>
+  </section>`;
+}
+
+const HOOK_LABEL = {price:'صدمة سعر', question:'سؤال', problem:'مشكلة', compare:'مقارنة', surprise:'مفاجأة', statement:'تصريح مباشر'};
+
+function hookBank(r){
+  const hooks = r.hooks || [];
+  if(!hooks.length) return '';
+  const groups = {};
+  hooks.forEach(h=>{ (groups[h.type] = groups[h.type] || []).push(h); });
+  const order = ['question','surprise','problem','compare','price','statement'];
+  const blocks = order.filter(t=>groups[t]).map(t=>`
+    <div class="hook-group">
+      <h3>${esc(HOOK_LABEL[t]||t)} <span class="pill">${ar(groups[t].length)}</span></h3>
+      <ul class="hook-list">
+        ${groups[t].map(h=>`<li>
+          <span class="hook-text">${esc(h.text)}</span>
+          <span class="small">${esc(h.advertiser)} · ${daysLabel(h.days)} · <a href="${esc(h.url)}" target="_blank" rel="noopener">الإعلان</a></span>
+        </li>`).join('')}
+      </ul>
+    </div>`).join('');
+  return `<h2>بنك الهوكس (${ar(hooks.length)})</h2><div class="card hooks">${blocks}</div>`;
+}
+
 async function renderReport(slug){
   const r = await getJSON('' + slug + '.json');
   const cmp = (r.comparison || []).map((c) => `
@@ -62,6 +147,8 @@ async function renderReport(slug){
     <p class="meta">بحث «${esc(r.query)}» · ${esc(r.market)} · ${esc(r.total_results)} نتيجة في المكتبة · ${ar(r.parsed_ads)} إعلان اتقرأ · ${ar(r.advertiser_count)} معلن · اتجمع ${esc(r.captured_at)}</p>
     <div class="card">${esc(r.summary)}</div>
 
+    ${scoreCard(r)}
+
     <h2>جدول المقارنة</h2>
     <div class="card" style="padding:6px 10px">
       <table>
@@ -69,6 +156,8 @@ async function renderReport(slug){
         <tbody>${cmp}</tbody>
       </table>
     </div>
+
+    ${hookBank(r)}
 
     <h2>المعلنين وإعلاناتهم (${ar((r.advertisers||[]).length)})</h2>
     ${advs}
@@ -83,6 +172,18 @@ async function route(){
   try {
     const m = hash.match(/^#\/r\/([\w-]+)$/);
     if (m) await renderReport(m[1]); else await renderLibrary();
+    const form = app.querySelector('.margin-form');
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(form);
+        const cost = Number(String(fd.get('cost')||'').replace(/[^\d.]/g,''));
+        const price = Number(String(fd.get('price')||'').replace(/[^\d.]/g,''));
+        if (!price || price<=0) return;
+        localStorage.setItem('margin-' + form.dataset.slug, JSON.stringify({cost, price}));
+        route();
+      });
+    }
     window.scrollTo(0, 0);
   } catch (err) {
     app.innerHTML = `<p class="empty">مش قادر أحمّل التقرير. جرّب تحديث الصفحة.<br><span class="small">${esc(err.message)}</span></p>`;
